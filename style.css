@@ -1495,25 +1495,79 @@ html, body {
    RESPONSIVE OPTIMIZATIONS (Mobile & Tablet)
    ========================================================= */
 @media (max-width: 640px) {
-  .seal-calligraphy { font-size: 4.2rem; }
-  .pinyin-title { font-size: 1.8rem; letter-spacing: 5px; }
-  .poetic-subtitle { font-size: 1.05rem; margin-bottom: 32px; }
+  .story-scene {
+    padding: 60px 16px 30px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .seal-calligraphy { font-size: 3.8rem; }
+  .pinyin-title { font-size: 1.6rem; letter-spacing: 4px; }
+  .personal-intro { font-size: 1.15rem; }
+  .poetic-subtitle { font-size: 0.95rem; margin-bottom: 24px; }
   
-  .scene-header-text h2 { font-size: 1.8rem; }
-  .story-3-line { font-size: 1.35rem; }
-  .distance-text { font-size: 1.35rem; }
+  .scene-header-text { margin-top: 18px; margin-bottom: 10px; }
+  .scene-header-text h2 { font-size: 1.6rem; }
+  .prompt-line-1 { font-size: 1.6rem; }
+  .sub-swipe-line { font-size: 1.15rem; }
+  .romantic-hint-quote { font-size: 1.15rem; }
+
+  .constellation-arena {
+    height: 48vh;
+    min-height: 300px;
+  }
+  .star-zhinu { top: 4%; left: 4%; }
+  .star-niulang { bottom: 4%; right: 4%; }
   
-  .bridge-story-intro h2 { font-size: 1.6rem; }
-  .story-6-card { font-size: 1.2rem; padding: 14px 18px; }
+  .story-3-line { font-size: 1.25rem; line-height: 1.5; }
+  .story-beats-container { gap: 12px; margin: 10px auto; min-height: 160px; }
   
-  .earth-visual-wrapper { width: 280px; height: 230px; }
-  .globe-emoji { font-size: 3.8rem; }
+  .distance-text { font-size: 1.25rem; line-height: 1.45; }
+  .split-realm .star-avatar { font-size: 1.15rem; }
+  .split-realm .person-highlight { font-size: 1.05rem; }
   
-  .romantic-letter-card { padding: 28px 20px; }
-  .main-greeting { font-size: 1.8rem; }
-  .chinese-greeting { font-size: 1.6rem; }
-  .letter-body { font-size: 1.05rem; }
+  .bridge-story-intro h2 { font-size: 1.5rem; }
+  .magpie-arena { height: 140px; margin: 18px 0; }
+  .bank-lover { font-size: 1.1rem; }
+  .bank-lover.meet-center.lover-left { transform: translateX(25vw); }
+  .bank-lover.meet-center.lover-right { transform: translateX(-25vw); }
+  .flying-magpie { font-size: 1.5rem; }
+  
+  .story-6-card { font-size: 1.15rem; padding: 14px 16px; }
+  .sub-card-text { font-size: 1rem; }
+  
+  .earth-visual-wrapper { width: 250px; height: 180px; }
+  .globe-emoji { font-size: 3.2rem; }
+  .globe-glow-disc { width: 85px; height: 85px; }
+  .connection-poetic-lines { gap: 4px; margin: 10px 0; }
+  .conn-line { font-size: 1.15rem; }
+  .conn-line.final-glow { font-size: 1.6rem; }
+  
+  .wish-header h2 { font-size: 1.8rem; }
+  .radiant-star-core { font-size: 4rem; }
+  .wishing-star-container { width: 110px; height: 110px; }
+  .wish-sent-display h3 { font-size: 1.8rem; }
+  .wish-romantic-quote { font-size: 1rem; line-height: 1.5; padding: 0 8px; }
+  .wish-final-line { font-size: 1.25rem; }
+  
+  .final-letter-view { padding: 10px 0 40px; min-height: auto; }
+  .romantic-letter-card { padding: 24px 16px; border-radius: 20px; gap: 14px; }
+  .main-greeting { font-size: 1.7rem; }
+  .chinese-greeting { font-size: 1.5rem; }
+  .letter-body { font-size: 1rem; line-height: 1.6; gap: 10px; }
+  .letter-body .conclusion { font-size: 1.15rem; }
+  
+  .valentine-proposal-box { padding: 18px 14px; border-radius: 16px; }
+  .proposal-question { font-size: 1.15rem; }
+  .proposal-rejection-note { font-size: 0.95rem; }
+  .proposal-btn { padding: 10px 22px; font-size: 0.95rem; }
+  
+  .final-actions-row { gap: 10px; }
+  .action-pill-btn { padding: 10px 18px; font-size: 0.88rem; }
   
   .nav-arrow-btn { display: none; }
-  .scene-progress { right: 8px; gap: 8px; }
+  .scene-progress { right: 6px; gap: 6px; }
+  .progress-dot { width: 6px; height: 6px; }
+  .progress-dot.active { height: 16px; }
 }
