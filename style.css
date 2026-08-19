@@ -1151,6 +1151,33 @@ html, body {
   animation: pulseGentle 1.5s infinite ease-in-out;
 }
 
+.sub-card-text {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 8px;
+  font-style: italic;
+}
+
+.wish-romantic-quote {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(255, 223, 120, 0.45);
+  font-style: italic;
+  max-width: 480px;
+  margin: 12px auto;
+}
+
+.wish-final-line {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--gold-star);
+  text-shadow: 0 0 20px var(--gold-glow);
+  margin-top: 8px;
+}
+
 .wish-sent-display h3 {
   font-family: var(--font-serif);
   font-size: 2.2rem;

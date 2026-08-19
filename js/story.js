@@ -720,7 +720,7 @@ class QixiStoryExperience {
 
     setTimeout(() => {
       if (this.currentScene === 8) this.goToScene(9);
-    }, 3400);
+    }, 6000);
   }
 
   // ================= RESET / REPLAY =================
