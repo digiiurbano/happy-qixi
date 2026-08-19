@@ -7,7 +7,7 @@ class QixiAudioEngine {
     this.gainMaster = null;
 
     // Background Soundtrack: Digital Love [8 Bit Tribute to Daft Punk] - 8 Bit Universe
-    this.bgMusicPath = "music/Digital Love [8 Bit Tribute to Daft Punk] - 8 Bit Universe.mp3";
+    this.bgMusicPath = "music/digital-love.mp3";
     this.bgAudio = new Audio();
     this.bgAudio.src = this.bgMusicPath;
     this.bgAudio.loop = true;
