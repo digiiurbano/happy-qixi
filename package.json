@@ -1,0 +1,12 @@
+{
+  "name": "happy-qixi",
+  "version": "1.0.0",
+  "description": "Happy Qixi Interactive Storytelling Web Experience",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": ["qixi", "interactive-story", "canvas", "web-audio"],
+  "author": "",
+  "license": "MIT"
+}

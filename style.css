@@ -1,0 +1,1260 @@
+/* =========================================================
+   七夕 · Qīxī — Celestial Storytelling Stylesheet
+   ========================================================= */
+
+:root {
+  --bg-deep: #03050e;
+  --bg-cosmos: radial-gradient(circle at 50% 30%, #150f2e 0%, #0a0b1d 50%, #03040b 100%);
+  --gold-star: #ffdf78;
+  --gold-glow: #ffb703;
+  --lotus-pink: #f78fb3;
+  --pink-glow: #e84393;
+  --celestial-cyan: #48dbfb;
+  --text-main: #f8f9fa;
+  --text-muted: #95a5a6;
+  --glass-bg: rgba(14, 18, 38, 0.72);
+  --glass-border: rgba(255, 223, 120, 0.22);
+  --glass-glow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 223, 120, 0.12);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-calligraphy: "Ma Shan Zheng", cursive;
+  --font-serif: "Noto Serif SC", serif;
+  --font-decorative: "Cinzel Decorative", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep);
+  background-image: var(--bg-cosmos);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  touch-action: pan-y;
+}
+
+/* Canvas de Fondo */
+#sky-canvas, #fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#fx-canvas {
+  z-index: 2;
+}
+
+/* Top Floating Header */
+.top-nav-bar {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.audio-control-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  font-size: 0.88rem;
+  color: var(--gold-star);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--glass-glow);
+}
+
+.audio-control-pill:hover, .audio-control-pill.playing {
+  border-color: var(--gold-star);
+  box-shadow: 0 0 20px rgba(255, 223, 120, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Progress Indicator Dots */
+.scene-progress {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.progress-dot.active {
+  background: var(--gold-star);
+  transform: scale(1.6);
+  box-shadow: 0 0 10px var(--gold-glow);
+}
+
+/* Nav arrows for desktop */
+.nav-arrow-btn {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(18, 22, 48, 0.5);
+  border: 1px solid var(--glass-border);
+  color: var(--gold-star);
+  font-size: 1.2rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.prev-arrow { top: 18px; }
+.next-arrow { bottom: 20px; }
+
+.nav-arrow-btn:hover {
+  opacity: 1;
+  border-color: var(--gold-star);
+  box-shadow: 0 0 15px rgba(255, 223, 120, 0.3);
+}
+
+/* Main Container */
+#story-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Story Scenes Common */
+.story-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(0.96) translateY(20px);
+  padding: 70px 24px 30px;
+}
+
+.story-scene.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+.story-scene.fade-out {
+  opacity: 0;
+  transform: scale(1.04) translateY(-20px);
+}
+
+.scene-inner {
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+/* =========================================================
+   SCENE 01: LA NOCHE COMIENZA
+   ========================================================= */
+.center-flow {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.chinese-hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.seal-calligraphy {
+  font-family: var(--font-calligraphy);
+  font-size: 5.5rem;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fff7d6 0%, #ffd06b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.45));
+  letter-spacing: 6px;
+}
+
+.pinyin-title {
+  font-family: var(--font-decorative);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: var(--text-main);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.personal-intro {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--gold-star);
+  text-shadow: 0 0 16px rgba(255, 223, 120, 0.45);
+  margin-top: 14px;
+  margin-bottom: 8px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.poetic-subtitle {
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 480px;
+  margin-bottom: 44px;
+}
+
+.swipe-prompt-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.swipe-glow-arrow {
+  font-size: 2.4rem;
+  color: var(--gold-star);
+  animation: pulseArrow 1.8s infinite ease-in-out;
+}
+
+.swipe-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--gold-star);
+  text-shadow: 0 0 12px rgba(255, 223, 120, 0.6);
+}
+
+.swipe-subtext {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* =========================================================
+   SCENE 02: ENCUENTRA LAS DOS ESTRELLAS
+   ========================================================= */
+.sky-interactive-view {
+  height: 80vh;
+  justify-content: space-between;
+}
+
+.scene-header-text {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.scene-header-text h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.scene-header-text .gold-glow {
+  color: var(--gold-star);
+  text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.prompt-line-1 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+}
+
+.sub-swipe-line {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold-star);
+  text-shadow: 0 0 12px rgba(255, 223, 120, 0.5);
+  letter-spacing: 1px;
+  animation: pulseGentle 1.8s infinite ease-in-out;
+}
+
+.romantic-hint-quote {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--gold-star);
+  text-shadow: 0 0 18px var(--gold-glow);
+  display: block;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+.scene-hint {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.constellation-arena {
+  position: relative;
+  width: 100%;
+  height: 54vh;
+  min-height: 380px;
+}
+
+.special-star {
+  position: absolute;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+  z-index: 20;
+  padding: 16px;
+  margin: -16px;
+}
+
+.star-person-name {
+  font-family: var(--font-decorative);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background: rgba(14, 18, 38, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 223, 120, 0.35);
+  box-shadow: 0 0 14px rgba(255, 223, 120, 0.3);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.star-person-name.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.name-claire {
+  color: var(--lotus-pink);
+  border-color: rgba(247, 143, 179, 0.5);
+  text-shadow: 0 0 12px rgba(247, 143, 179, 0.7);
+}
+
+.name-jonathan {
+  color: var(--celestial-cyan);
+  border-color: rgba(72, 219, 251, 0.5);
+  text-shadow: 0 0 12px rgba(72, 219, 251, 0.7);
+}
+
+.special-star:hover {
+  transform: scale(1.18);
+}
+
+.star-zhinu {
+  top: 8%;
+  left: 10%;
+}
+
+.star-niulang {
+  bottom: 8%;
+  right: 10%;
+}
+
+.star-core {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 0 12px var(--gold-star));
+  animation: starPulse 2.4s infinite ease-in-out;
+}
+
+.star-aura {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  top: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 223, 120, 0.45) 0%, rgba(255, 223, 120, 0) 70%);
+  animation: auraExpand 2.8s infinite ease-in-out;
+}
+
+.star-label-card {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.star-label-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  box-shadow: 0 0 20px rgba(255, 223, 120, 0.4);
+}
+
+.chinese-name {
+  font-family: var(--font-calligraphy);
+  font-size: 1.4rem;
+  color: var(--gold-star);
+}
+
+.western-name {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.special-star.pulse-guide .star-aura {
+  animation: auraPulseFast 1.2s infinite ease-in-out;
+}
+
+.scene-bottom-hint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   SCENE 03: THEIR STORY
+   ========================================================= */
+.story-progression-view {
+  min-height: 70vh;
+  justify-content: space-around;
+}
+
+.story-celestial-canvas {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.moving-star {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.star-mini-symbol {
+  font-family: var(--font-calligraphy);
+  font-size: 1.2rem;
+  color: var(--gold-star);
+  margin-bottom: 4px;
+}
+
+.story-beats-container {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 16px auto;
+}
+
+.story-3-line {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  text-align: center;
+  display: none;
+}
+
+.story-3-line.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tap-to-advance-hint {
+  font-size: 0.9rem;
+  color: var(--gold-star);
+  opacity: 0.8;
+  letter-spacing: 1px;
+  cursor: pointer;
+  animation: pulseGentle 2s infinite ease-in-out;
+}
+
+/* =========================================================
+   SCENE 04: THE DISTANCE
+   ========================================================= */
+.distance-split-view {
+  min-height: 75vh;
+  justify-content: space-between;
+}
+
+.story-scene.vibrating {
+  animation: shakeTremor 0.6s ease-in-out infinite;
+}
+
+.distance-beats {
+  min-height: 80px;
+}
+
+.story-4-beat {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-4-beat.active {
+  display: flex;
+  animation: fadeIn 0.8s ease;
+}
+
+.distance-text {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.distance-text.highlight {
+  color: var(--lotus-pink);
+  text-shadow: 0 0 20px rgba(232, 67, 147, 0.4);
+}
+
+.split-galaxy-display {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-galaxy-display.show-split {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.split-realm {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: center;
+}
+
+.split-realm .star-avatar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-calligraphy);
+  font-size: 1.4rem;
+  color: var(--gold-star);
+}
+
+.person-highlight {
+  font-family: var(--font-decorative);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  margin-right: 4px;
+}
+
+.split-divider-line {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.glowing-chasm {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--celestial-cyan), var(--lotus-pink), transparent);
+  box-shadow: 0 0 15px var(--celestial-cyan);
+}
+
+.infinity-badge {
+  position: relative;
+  z-index: 5;
+  background: var(--bg-deep);
+  border: 1px solid var(--glass-border);
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-family: var(--font-decorative);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--gold-star);
+  box-shadow: 0 0 15px rgba(255, 223, 120, 0.3);
+}
+
+/* =========================================================
+   SCENE 05: THE MAGPIE BRIDGE
+   ========================================================= */
+.magpie-bridge-view {
+  min-height: 75vh;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.bridge-story-intro {
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.bridge-story-intro h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.bridge-instruction {
+  font-size: 1rem;
+  color: var(--gold-star);
+}
+
+.magpie-arena {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0;
+}
+
+.bank-lover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-calligraphy);
+  font-size: 1.3rem;
+  color: var(--gold-star);
+  transition: transform 1.8s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 10;
+}
+
+.bank-lover.meet-center.lover-left {
+  transform: translateX(34vw);
+}
+
+.bank-lover.meet-center.lover-right {
+  transform: translateX(-34vw);
+}
+
+.lover-icon {
+  font-size: 2.2rem;
+}
+
+.river-bridge-flow {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.river-celestial-current {
+  position: absolute;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(90deg, rgba(72, 219, 251, 0.15), rgba(247, 143, 179, 0.25), rgba(72, 219, 251, 0.15));
+  filter: blur(10px);
+  border-radius: 50%;
+}
+
+.magpie-track-container {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.flying-magpie {
+  position: absolute;
+  font-size: 1.8rem;
+  transform: translateY(0);
+  animation: starPulse 1.6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 14px var(--gold-star));
+}
+
+.bridge-ready-announcement {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.8s ease;
+}
+
+.bridge-ready-announcement.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.bridge-stars-meet {
+  font-size: 1.5rem;
+  color: var(--gold-star);
+  margin-bottom: 8px;
+  animation: pulseGentle 1.5s infinite ease-in-out;
+}
+
+.bridge-ready-announcement h3 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--gold-star);
+  text-shadow: 0 0 15px var(--gold-glow);
+}
+
+/* =========================================================
+   SCENE 06: AQUÍ CAMBIA LA HISTORIA
+   ========================================================= */
+.emotional-pivot-view {
+  min-height: 70vh;
+  justify-content: space-between;
+}
+
+.emotional-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.story-6-card {
+  padding: 18px 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-6-card.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.highlight-gold {
+  color: var(--gold-star);
+  font-weight: 600;
+  text-shadow: 0 0 15px rgba(255, 223, 120, 0.4);
+}
+
+.highlight-pink {
+  color: var(--lotus-pink);
+  font-weight: 600;
+  text-shadow: 0 0 15px rgba(247, 143, 179, 0.4);
+}
+
+.soft-heart-pulse {
+  font-size: 1.8rem;
+  margin-top: 8px;
+  animation: heartThrob 1.8s infinite ease-in-out;
+}
+
+/* =========================================================
+   SCENE 07: YOUR LITTLE CONNECTION
+   ========================================================= */
+.earth-connection-view {
+  min-height: 75vh;
+  justify-content: space-between;
+}
+
+.earth-visual-wrapper {
+  position: relative;
+  width: 320px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#earth-connection-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.globe-center-element {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globe-glow-disc {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(72, 219, 251, 0.35) 0%, rgba(72, 219, 251, 0) 70%);
+  animation: pulseGentle 3s infinite ease-in-out;
+}
+
+.globe-emoji {
+  font-size: 4.8rem;
+  filter: drop-shadow(0 0 20px rgba(72, 219, 251, 0.5));
+}
+
+.connection-point {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.point-you {
+  bottom: 20%;
+  left: 10%;
+}
+
+.point-her {
+  top: 25%;
+  right: 10%;
+}
+
+.point-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+.radar-pulse {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--celestial-cyan);
+  animation: radarExpand 2s infinite ease-out;
+}
+
+.radar-pulse.pink {
+  border-color: var(--lotus-pink);
+}
+
+.connection-poetic-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.conn-line {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text-muted);
+}
+
+.conn-line.final-glow {
+  font-size: 1.9rem;
+  color: var(--gold-star);
+  text-shadow: 0 0 20px var(--gold-glow);
+  margin-top: 6px;
+}
+
+/* =========================================================
+   SCENE 08: MAKE A WISH
+   ========================================================= */
+.make-a-wish-view {
+  min-height: 70vh;
+  justify-content: space-around;
+  cursor: pointer;
+}
+
+.wish-header {
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.wish-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.wishing-star-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.wishing-star-container:hover {
+  transform: scale(1.15);
+}
+
+.radiant-star-core {
+  font-size: 5rem;
+  filter: drop-shadow(0 0 25px var(--gold-star));
+  animation: starPulse 2s infinite ease-in-out;
+}
+
+.star-orbital-rings {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 223, 120, 0.4);
+  animation: spinSlow 12s linear infinite;
+}
+
+.touch-hint-ring {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--gold-star);
+  animation: auraPulseFast 1.5s infinite ease-out;
+}
+
+.wishing-star-container.exploded {
+  animation: explodeFade 0.8s forwards ease-out;
+}
+
+.wish-sent-display {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.8s ease;
+}
+
+.wish-sent-display.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sparkle-cascade {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+  animation: pulseGentle 1.5s infinite ease-in-out;
+}
+
+.wish-sent-display h3 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  color: var(--gold-star);
+  text-shadow: 0 0 20px var(--gold-glow);
+}
+
+/* =========================================================
+   SCENE 09: EL MENSAJE FINAL
+   ========================================================= */
+.final-letter-view {
+  min-height: 80vh;
+  justify-content: center;
+  gap: 24px;
+}
+
+.romantic-letter-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 36px 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  animation: cardFadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-ornament {
+  font-family: var(--font-calligraphy);
+  font-size: 1.1rem;
+  color: var(--gold-star);
+  letter-spacing: 4px;
+  opacity: 0.8;
+}
+
+.letter-header {
+  text-align: center;
+}
+
+.main-greeting {
+  font-family: var(--font-decorative);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: 2px;
+}
+
+.chinese-greeting {
+  font-family: var(--font-calligraphy);
+  font-size: 2rem;
+  color: var(--gold-star);
+  margin-top: 4px;
+}
+
+.letter-divider {
+  font-size: 1.1rem;
+  color: var(--gold-star);
+  opacity: 0.6;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #e2e8f0;
+}
+
+.letter-body .highlight {
+  color: var(--gold-star);
+  font-weight: 600;
+}
+
+.letter-body .conclusion {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--lotus-pink);
+  margin-top: 6px;
+}
+
+.closing-signoff {
+  font-family: var(--font-decorative);
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.final-actions-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.action-pill-btn {
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-pill-btn.gold {
+  background: linear-gradient(135deg, #ffd700, #ffb703);
+  color: #1a1a1a;
+  border: none;
+  box-shadow: 0 4px 20px rgba(255, 183, 3, 0.4);
+}
+
+.action-pill-btn.gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(255, 183, 3, 0.6);
+}
+
+.action-pill-btn.outline {
+  background: rgba(18, 22, 48, 0.6);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+}
+
+.action-pill-btn.outline:hover {
+  border-color: var(--gold-star);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   KEYFRAME ANIMATIONS
+   ========================================================= */
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulseArrow {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-10px); opacity: 1; text-shadow: 0 0 20px var(--gold-star); }
+}
+
+@keyframes pulseGentle {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--gold-star)); }
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 22px var(--gold-star)); }
+}
+
+@keyframes auraExpand {
+  0% { transform: scale(0.6); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes auraPulseFast {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes magpieFlutter {
+  0% { transform: translateY(-6px) rotate(-3deg); }
+  100% { transform: translateY(6px) rotate(3deg); }
+}
+
+@keyframes shakeTremor {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 3px); }
+  40% { transform: translate(4px, -3px); }
+  60% { transform: translate(-3px, -2px); }
+  80% { transform: translate(3px, 2px); }
+}
+
+@keyframes heartThrob {
+  0%, 100% { transform: scale(1); }
+  30% { transform: scale(1.25); }
+  50% { transform: scale(1.1); }
+  70% { transform: scale(1.28); }
+}
+
+@keyframes radarExpand {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+@keyframes spinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes explodeFade {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(2.5); opacity: 0.8; filter: blur(2px); }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes cardFadeIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* =========================================================
+   RESPONSIVE OPTIMIZATIONS (Mobile & Tablet)
+   ========================================================= */
+@media (max-width: 640px) {
+  .seal-calligraphy { font-size: 4.2rem; }
+  .pinyin-title { font-size: 1.8rem; letter-spacing: 5px; }
+  .poetic-subtitle { font-size: 1.05rem; margin-bottom: 32px; }
+  
+  .scene-header-text h2 { font-size: 1.8rem; }
+  .story-3-line { font-size: 1.35rem; }
+  .distance-text { font-size: 1.35rem; }
+  
+  .bridge-story-intro h2 { font-size: 1.6rem; }
+  .story-6-card { font-size: 1.2rem; padding: 14px 18px; }
+  
+  .earth-visual-wrapper { width: 280px; height: 230px; }
+  .globe-emoji { font-size: 3.8rem; }
+  
+  .romantic-letter-card { padding: 28px 20px; }
+  .main-greeting { font-size: 1.8rem; }
+  .chinese-greeting { font-size: 1.6rem; }
+  .letter-body { font-size: 1.05rem; }
+  
+  .nav-arrow-btn { display: none; }
+  .scene-progress { right: 8px; gap: 8px; }
+}

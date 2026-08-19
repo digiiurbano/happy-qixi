@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>七夕 · Qīxī — A Story Under the Stars</title>
+  <meta name="description" content="A poetic interactive story about the legend of Qixi, distance, and two people under the same starry sky.">
+  
+  <!-- Google Fonts for Chinese Calligraphy & Ultra-Modern Western Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Celestial Starfield & Stardust Canvas -->
+  <canvas id="sky-canvas"></canvas>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Top Floating Controls -->
+  <header class="top-nav-bar">
+    <div class="audio-control-pill" id="music-toggle-btn" title="Play / Pause Digital Love">
+      <span class="audio-icon">🎵</span>
+      <span class="audio-label">Digital Love ♪</span>
+    </div>
+  </header>
+
+  <!-- Scene Progress Indicator Dots -->
+  <nav class="scene-progress" aria-label="Story Progress">
+    <button class="progress-dot active" data-scene="1" title="01 — The night begins"></button>
+    <button class="progress-dot" data-scene="2" title="02 — Find the two stars"></button>
+    <button class="progress-dot" data-scene="3" title="03 — Their story"></button>
+    <button class="progress-dot" data-scene="4" title="04 — The distance"></button>
+    <button class="progress-dot" data-scene="5" title="05 — The Magpie Bridge"></button>
+    <button class="progress-dot" data-scene="6" title="06 — The turning point"></button>
+    <button class="progress-dot" data-scene="7" title="07 — Our connection"></button>
+    <button class="progress-dot" data-scene="8" title="08 — Make a wish"></button>
+    <button class="progress-dot" data-scene="9" title="09 — Final message"></button>
+  </nav>
+
+  <!-- Global Nav Helpers for Desktop & Accessibility -->
+  <button id="global-prev-btn" class="nav-arrow-btn prev-arrow" aria-label="Previous">&#8593;</button>
+  <button id="global-next-btn" class="nav-arrow-btn next-arrow" aria-label="Next">&#8595;</button>
+
+  <!-- MAIN STORY VIEWPORT -->
+  <main id="story-container">
+
+    <!-- ================= SCENE 01: THE NIGHT BEGINS ================= -->
+    <section id="scene-1" class="story-scene active">
+      <div class="scene-inner center-flow">
+        <div class="chinese-hero-title">
+          <span class="seal-calligraphy">七夕</span>
+          <h1 class="pinyin-title">Qīxī</h1>
+        </div>
+        
+        <p class="personal-intro">Hi, Claire, I would like to tell you a story</p>
+        <p class="poetic-subtitle">A story about two stars, separated by the Milky Way.</p>
+        
+        <div class="swipe-prompt-container">
+          <div class="swipe-glow-arrow">↑</div>
+          <span class="swipe-text">Swipe up ↑</span>
+          <span class="swipe-subtext">or tap the screen to begin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 02: FIND THE TWO STARS ================= -->
+    <section id="scene-2" class="story-scene">
+      <div class="scene-inner sky-interactive-view">
+        <div class="scene-header-text">
+          <h2 id="scene-2-prompt">Can you find them?</h2>
+          <p class="scene-hint">There are two special stars in the heavens. Touch the sky...</p>
+        </div>
+
+        <!-- Star Discovery Sky Interactive Arena -->
+        <div class="constellation-arena">
+          <!-- Vega / Zhīnǚ Star (Claire) -->
+          <div class="special-star star-zhinu" id="star-zhinu-target" title="Touch to discover">
+            <span class="star-person-name name-claire" id="claire-name-tag">Claire</span>
+            <div class="star-aura"></div>
+            <div class="star-core">✨</div>
+            <div class="star-label-card" id="zhinu-card">
+              <span class="chinese-name">织女 · Zhīnǚ</span>
+              <span class="western-name">The Weaver Girl (Vega)</span>
+            </div>
+          </div>
+
+          <!-- Altair / Niúláng Star (Jonathan) -->
+          <div class="special-star star-niulang" id="star-niulang-target" title="Touch to discover">
+            <span class="star-person-name name-jonathan" id="jonathan-name-tag">Jonathan</span>
+            <div class="star-aura"></div>
+            <div class="star-core">⭐</div>
+            <div class="star-label-card" id="niulang-card">
+              <span class="chinese-name">牛郎 · Niúláng</span>
+              <span class="western-name">The Cowherd (Altair)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-bottom-hint">
+          <span>Touch a star to reveal it</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 03: THEIR STORY ================= -->
+    <section id="scene-3" class="story-scene">
+      <div class="scene-inner story-progression-view">
+        
+        <div class="story-celestial-canvas">
+          <div class="moving-star left-star" id="story3-star-left">
+            <span class="star-mini-symbol">Claire · 织女</span>
+            <div class="star-core">✨</div>
+          </div>
+          <div class="moving-star right-star" id="story3-star-right">
+            <span class="star-mini-symbol">Jonathan · 牛郎</span>
+            <div class="star-core">⭐</div>
+          </div>
+        </div>
+
+        <div class="story-beats-container">
+          <p class="story-3-line line-1 active">She lived among the stars.</p>
+          <p class="story-3-line line-2">He lived beneath them.</p>
+          <p class="story-3-line line-3">Somehow, they found each other.</p>
+          <p class="story-3-line line-4">And they fell in love.</p>
+        </div>
+
+        <div class="tap-to-advance-hint">
+          <span>Tap to continue the story →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 04: THE DISTANCE ================= -->
+    <section id="scene-4" class="story-scene">
+      <div class="scene-inner distance-split-view">
+        
+        <div class="galaxy-separation-fx" id="galaxy-separation">
+          <div class="river-milkyway-stream"></div>
+        </div>
+
+        <div class="distance-beats">
+          <div class="story-4-beat active" id="story-4-beat-1">
+            <p class="distance-text">But love doesn't always mean being close.</p>
+            <span class="swipe-mini-prompt">Swipe ↑</span>
+          </div>
+
+          <div class="story-4-beat" id="story-4-beat-2">
+            <p class="distance-text highlight">Sometimes, there is a whole galaxy between two people.</p>
+          </div>
+        </div>
+
+        <div class="split-galaxy-display" id="story-4-split-view">
+          <div class="split-realm realm-top">
+            <div class="star-avatar">
+              <span class="symbol">✨</span>
+              <span class="name"><span class="person-highlight name-claire">Claire</span> · 织女 · Zhīnǚ</span>
+            </div>
+          </div>
+
+          <div class="split-divider-line">
+            <span class="infinity-badge">∞ km</span>
+            <div class="glowing-chasm"></div>
+          </div>
+
+          <div class="split-realm realm-bottom">
+            <div class="star-avatar">
+              <span class="symbol">⭐</span>
+              <span class="name"><span class="person-highlight name-jonathan">Jonathan</span> · 牛郎 · Niúláng</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SCENE 05: THE STAR BRIDGE ================= -->
+    <section id="scene-5" class="story-scene">
+      <div class="scene-inner magpie-bridge-view" id="magpie-tap-area">
+        
+        <div class="bridge-story-intro">
+          <h2>But once a year...</h2>
+          <p class="bridge-instruction" id="magpie-counter-label">Tap the screen to form the bridge of stars ✨</p>
+        </div>
+
+        <div class="magpie-arena">
+          <!-- Zhīnǚ on the left bank (Claire) -->
+          <div class="bank-lover lover-left" id="bridge-star-zhinu">
+            <div class="lover-aura"></div>
+            <span class="lover-icon">✨</span>
+            <span class="lover-title"><span class="person-highlight name-claire">Claire</span> (织女)</span>
+          </div>
+
+          <!-- The glowing river and magpie path -->
+          <div class="river-bridge-flow">
+            <div class="river-celestial-current"></div>
+            <div class="magpie-track-container" id="magpie-bridge-track">
+              <!-- Dynamically populated stars -->
+            </div>
+          </div>
+
+          <!-- Niúláng on the right bank (Jonathan) -->
+          <div class="bank-lover lover-right" id="bridge-star-niulang">
+            <div class="lover-aura"></div>
+            <span class="lover-icon">⭐</span>
+            <span class="lover-title"><span class="person-highlight name-jonathan">Jonathan</span> (牛郎)</span>
+          </div>
+        </div>
+
+        <div class="bridge-ready-announcement" id="bridge-ready-banner">
+          <div class="bridge-stars-meet">✨ ← ✨✨✨ → ⭐</div>
+          <h3>The bridge is ready.</h3>
+          <p>Reunited across the River of Stars...</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SCENE 06: HERE THE STORY CHANGES ================= -->
+    <section id="scene-6" class="story-scene">
+      <div class="scene-inner emotional-pivot-view">
+        <div class="emotional-sequence">
+          
+          <div class="story-6-card card-1 active">
+            <p>But this isn't really a story about them.</p>
+          </div>
+
+          <div class="story-6-card card-2">
+            <p class="highlight-gold">It's about distance.</p>
+          </div>
+
+          <div class="story-6-card card-3">
+            <p>And about two people thinking about each other...</p>
+          </div>
+
+          <div class="story-6-card card-4">
+            <p class="highlight-pink">Even when they're far apart.</p>
+            <div class="soft-heart-pulse">❤️</div>
+          </div>
+
+        </div>
+
+        <div class="tap-to-advance-hint">
+          <span>Tap to continue →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 07: YOUR LITTLE CONNECTION ================= -->
+    <section id="scene-7" class="story-scene">
+      <div class="scene-inner earth-connection-view">
+        
+        <div class="earth-visual-wrapper">
+          <canvas id="earth-connection-canvas"></canvas>
+          
+          <div class="globe-center-element">
+            <div class="globe-glow-disc"></div>
+            <div class="globe-emoji">🌎</div>
+          </div>
+
+          <div class="connection-point point-you">
+            <div class="radar-pulse"></div>
+            <span class="point-label">Jonathan 📍</span>
+          </div>
+
+          <div class="connection-point point-her">
+            <div class="radar-pulse pink"></div>
+            <span class="point-label">Claire 📍</span>
+          </div>
+        </div>
+
+        <div class="connection-poetic-lines">
+          <p class="conn-line">Different places.</p>
+          <p class="conn-line">Different lives.</p>
+          <h2 class="conn-line final-glow">Same sky. ✨</h2>
+        </div>
+
+        <div class="tap-to-advance-hint">
+          <span>Swipe up ↑</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENE 08: MAKE A WISH ================= -->
+    <section id="scene-8" class="story-scene">
+      <div class="scene-inner make-a-wish-view">
+        
+        <div class="wish-header">
+          <h2>Make a wish.</h2>
+          <p id="wish-prompt-text">Touch the star</p>
+        </div>
+
+        <div class="wishing-star-container" id="wishing-star-target">
+          <div class="star-orbital-rings"></div>
+          <div class="star-radial-flair"></div>
+          <div class="radiant-star-core">🌟</div>
+          <div class="touch-hint-ring"></div>
+        </div>
+
+        <div class="wish-sent-display" id="wish-sent-banner">
+          <div class="sparkle-cascade">✨ ✨ ✨ ✨ ✨</div>
+          <h3>Wish sent.</h3>
+          <p>Your wish travels among the stars...</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SCENE 09: THE FINAL MESSAGE ================= -->
+    <section id="scene-9" class="story-scene">
+      <div class="scene-inner final-letter-view">
+        
+        <div class="romantic-letter-card">
+          <div class="card-ornament top-ornament">七夕 · Qīxī</div>
+
+          <div class="letter-header">
+            <h1 class="main-greeting">Happy Qixi</h1>
+            <h2 class="chinese-greeting">七夕快乐</h2>
+          </div>
+
+          <div class="letter-divider">
+            <span>✨</span>
+          </div>
+
+          <div class="letter-body">
+            <p class="body-paragraph">
+              I know we're far away right now, but I wanted to give you a little piece of Qixi tonight.
+            </p>
+            <p class="body-paragraph">
+              Maybe we don't have a magpie bridge...
+            </p>
+            <p class="body-paragraph highlight">
+              but we're still under the same sky.
+            </p>
+            <p class="body-paragraph conclusion">
+              Happy Qixi ✨
+            </p>
+          </div>
+
+          <div class="letter-footer">
+            <p class="closing-signoff">See you under the stars.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Closing Actions -->
+        <div class="final-actions-row">
+          <button id="final-lantern-btn" class="action-pill-btn gold">
+            🏮 Release a Sky Lantern
+          </button>
+          <button id="replay-story-btn" class="action-pill-btn outline">
+            🔄 Relive the Story
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Javascript Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/stars.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>
