@@ -27,6 +27,9 @@ class QixiStoryExperience {
     // Scene 8 state
     this.wishMade = false;
 
+    // Music invitation state
+    this.musicChoiceMade = false;
+
     // Touch / Gesture handling
     this.touchStartY = 0;
     this.touchEndY = 0;
@@ -145,7 +148,7 @@ class QixiStoryExperience {
   handleNextAction() {
     // Check if current scene has sub-steps before advancing whole scene
     if (this.currentScene === 1) {
-      this.goToScene(2);
+      this.promptMusicAndAdvance();
     } else if (this.currentScene === 2) {
       // Must find both stars first before advancing
       if (!this.foundStars.zhinu || !this.foundStars.niulang) {
@@ -191,16 +194,18 @@ class QixiStoryExperience {
     }
   }
 
+  promptMusicAndAdvance() {
+    const modal = document.getElementById("music-prompt-modal");
+    if (!this.musicChoiceMade && modal) {
+      modal.classList.add("active");
+    } else {
+      this.goToScene(2);
+    }
+  }
+
   goToScene(targetScene) {
     if (targetScene < 1 || targetScene > this.totalScenes || this.isTransitioning) return;
     this.isTransitioning = true;
-
-    // Start background music automatically on first user navigation if not already playing
-    if (window.qixiAudio && !window.qixiAudio.isPlaying) {
-      window.qixiAudio.startMusic();
-      const musicBtn = document.getElementById("music-toggle-btn");
-      if (musicBtn) musicBtn.classList.add("playing");
-    }
 
     const currentEl = document.getElementById(`scene-${this.currentScene}`);
     const nextEl = document.getElementById(`scene-${targetScene}`);
@@ -262,11 +267,48 @@ class QixiStoryExperience {
   }
 
   setupInteractiveElements() {
-    // ----------------- SCENE 1 -----------------
+    // ----------------- SCENE 1 & MUSIC INVITATION -----------------
     const scene1 = document.getElementById("scene-1");
     if (scene1) {
       scene1.addEventListener("click", (e) => {
         if (e.target.closest(".audio-control-pill")) return;
+        this.promptMusicAndAdvance();
+      });
+    }
+
+    const btnYes = document.getElementById("btn-music-yes");
+    const btnNo = document.getElementById("btn-music-no");
+    const musicModal = document.getElementById("music-prompt-modal");
+    const musicBtn = document.getElementById("music-toggle-btn");
+
+    if (btnYes) {
+      btnYes.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.musicChoiceMade = true;
+        if (musicModal) musicModal.classList.remove("active");
+        if (window.qixiAudio) {
+          window.qixiAudio.startMusic();
+        }
+        if (musicBtn) {
+          musicBtn.classList.add("playing");
+          musicBtn.querySelector(".audio-label").textContent = "Digital Love ♪";
+        }
+        this.goToScene(2);
+      });
+    }
+
+    if (btnNo) {
+      btnNo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.musicChoiceMade = true;
+        if (musicModal) musicModal.classList.remove("active");
+        if (window.qixiAudio) {
+          window.qixiAudio.stopMusic();
+        }
+        if (musicBtn) {
+          musicBtn.classList.remove("playing");
+          musicBtn.querySelector(".audio-label").textContent = "Music (Paused)";
+        }
         this.goToScene(2);
       });
     }
@@ -709,6 +751,8 @@ class QixiStoryExperience {
         line.classList.remove("active");
       }
     });
+
+    this.musicChoiceMade = false;
 
     this.goToScene(1);
   }
