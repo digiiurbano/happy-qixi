@@ -1275,6 +1275,105 @@ html, body {
   font-style: italic;
 }
 
+/* =========================================================
+   VALENTINE PROPOSAL BOX
+   ========================================================= */
+.valentine-proposal-box {
+  width: 100%;
+  background: rgba(247, 143, 179, 0.12);
+  border: 1.5px solid rgba(247, 143, 179, 0.45);
+  box-shadow: 0 8px 32px rgba(247, 143, 179, 0.25), inset 0 0 20px rgba(255, 223, 120, 0.1);
+  border-radius: 20px;
+  padding: 22px 18px;
+  margin: 12px 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition: all 0.4s ease;
+  box-sizing: border-box;
+}
+
+.proposal-ornament {
+  font-size: 2.2rem;
+  animation: heartThrob 1.8s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px rgba(247, 143, 179, 0.7));
+}
+
+.proposal-question {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.45;
+  text-shadow: 0 0 15px rgba(255, 223, 120, 0.5);
+  margin: 0;
+}
+
+.proposal-rejection-note {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #ffd700;
+  text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+  font-style: italic;
+  min-height: 24px;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.proposal-btn-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 4px;
+  min-height: 60px;
+}
+
+.proposal-btn {
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, font-size 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-val-yes {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #ffffff;
+  box-shadow: 0 4px 20px rgba(255, 117, 140, 0.5);
+  transform-origin: center center;
+  z-index: 5;
+}
+
+.btn-val-yes:hover,
+.btn-val-yes:active {
+  box-shadow: 0 6px 28px rgba(255, 117, 140, 0.8);
+}
+
+.btn-val-no {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transform-origin: center center;
+}
+
+.btn-val-no:hover,
+.btn-val-no:active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
 .final-actions-row {
   display: flex;
   gap: 14px;

@@ -400,7 +400,56 @@ class QixiStoryExperience {
       });
     }
 
-    // ----------------- SCENE 9 -----------------
+    // ----------------- SCENE 9 & VALENTINE PROPOSAL -----------------
+    const btnValYes = document.getElementById("btn-valentine-yes");
+    const btnValNo = document.getElementById("btn-valentine-no");
+    const valMsg = document.getElementById("proposal-rejection-msg");
+
+    if (btnValYes) {
+      btnValYes.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (window.skyEngine) {
+          window.skyEngine.triggerWishSupernova(window.innerWidth / 2, window.innerHeight * 0.4);
+        }
+        if (window.qixiAudio) window.qixiAudio.playStarDiscovery();
+
+        if (valMsg) {
+          valMsg.textContent = "Opening WhatsApp... 💕✨";
+        }
+        btnValYes.innerHTML = "<span>Yay! 💕 (Opening WhatsApp...)</span>";
+
+        const phone = "593998306638";
+        const message = encodeURIComponent("Si, me gustaría ser tu san Valentin ✨");
+        const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${message}`;
+
+        setTimeout(() => {
+          window.open(waUrl, "_blank");
+        }, 600);
+      });
+    }
+
+    if (btnValNo) {
+      btnValNo.addEventListener("click", (e) => {
+        e.stopPropagation();
+        this.valNoClicks++;
+
+        if (this.valNoClicks === 1) {
+          if (valMsg) valMsg.textContent = "Try again 🥺";
+          btnValNo.style.transform = "scale(0.85)";
+          btnValYes.style.transform = "scale(1.22)";
+        } else if (this.valNoClicks === 2) {
+          if (valMsg) valMsg.textContent = "That's okay, you're the person I want to share my dreams with, I'll keep trying... 💫";
+          btnValNo.style.transform = "scale(0.7)";
+          btnValYes.style.transform = "scale(1.42)";
+        } else {
+          if (valMsg) valMsg.textContent = "Please? 🥺❤️";
+          btnValNo.style.transform = "scale(0.55)";
+          btnValYes.style.transform = "scale(1.6)";
+          btnValYes.style.boxShadow = "0 0 35px rgba(255, 117, 140, 0.9)";
+        }
+      });
+    }
+
     const replayBtn = document.getElementById("replay-story-btn");
     if (replayBtn) {
       replayBtn.addEventListener("click", (e) => {
@@ -753,6 +802,19 @@ class QixiStoryExperience {
     });
 
     this.musicChoiceMade = false;
+    this.valNoClicks = 0;
+    const valMsg = document.getElementById("proposal-rejection-msg");
+    if (valMsg) valMsg.textContent = "";
+    const btnValYes = document.getElementById("btn-valentine-yes");
+    const btnValNo = document.getElementById("btn-valentine-no");
+    if (btnValYes) {
+      btnValYes.style.transform = "scale(1)";
+      btnValYes.innerHTML = "<span>Yes! 💕</span>";
+      btnValYes.style.boxShadow = "";
+    }
+    if (btnValNo) {
+      btnValNo.style.transform = "scale(1)";
+    }
 
     this.goToScene(1);
   }
